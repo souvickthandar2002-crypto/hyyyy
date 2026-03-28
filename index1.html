@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Chocolate Day Monika ❤️</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(135deg,#3b1f0b,#1a0d05);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Segoe UI',sans-serif;
+  color:white;
+  overflow:hidden;
+}
+.start{
+  background:#ffb347;
+  color:#3b1f0b;
+  padding:18px 35px;
+  border-radius:40px;
+  font-size:22px;
+  font-weight:bold;
+  cursor:pointer;
+  animation:glow 1.5s infinite;
+}
+.card{
+  display:none;
+  background:rgba(0,0,0,0.7);
+  padding:35px;
+  border-radius:20px;
+  max-width:420px;
+  text-align:center;
+  animation:fadeIn 2s ease;
+}
+h1{color:#ffb347;}
+p{font-size:18px;line-height:1.6;}
+.heart{font-size:42px;animation:beat 1s infinite;}
+.love{
+  display:none;
+  font-size:30px;
+  color:#ff4d6d;
+  margin-top:15px;
+  animation:beat 1s infinite;
+}
+.choco{
+  position:absolute;
+  top:-50px;
+  font-size:25px;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);}
+}
+@keyframes beat{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.2);}
+}
+@keyframes glow{
+  0%{box-shadow:0 0 10px #ffb347;}
+  50%{box-shadow:0 0 25px #ffb347;}
+  100%{box-shadow:0 0 10px #ffb347;}
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(0.9);}
+  to{opacity:1;transform:scale(1);}
+}
+</style>
+</head>
+<body>
+
+<div class="start" onclick="startSurprise()">Tap to Open 🍫</div>
+
+<div class="card" id="card">
+  <h1>Happy Chocolate Day 🍫❤️</h1>
+  <p>
+    Meri pyari <b>Monika</b>,<br><br>
+    Jaise chocolate bina sweetness ke adhuri hoti hai,<br>
+    waise hi meri zindagi tumhare bina adhuri hai 💕<br><br>
+    Tumhari ek muskaan mere har din ko special bana deti hai.<br>
+    Tum ho… toh sab perfect hai.
+  </p>
+  <div class="heart">❤️</div>
+  <div class="love" id="love">I Love You 💖</div>
+  <p><br>— <b>Koushik</b></p>
+</div>
+
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function startSurprise(){
+  document.querySelector('.start').style.display='none';
+  document.getElementById('card').style.display='block';
+  document.getElementById('music').play();
+  setTimeout(()=>{document.getElementById('love').style.display='block';},4000);
+  for(let i=0;i<30;i++){
+    let c=document.createElement('div');
+    c.className='choco';
+    c.innerHTML='🍫';
+    c.style.left=Math.random()*100+'vw';
+    c.style.animationDuration=(3+Math.random()*3)+'s';
+    document.body.appendChild(c);
+  }
+}
+</script>
+
+</body>
+</html>
